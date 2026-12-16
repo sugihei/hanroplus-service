@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポイント購入｜ハンロプラス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img src="assets/logo.png" alt="ハンロプラス">
+    <span>サービス申請</span>
+  </div>
+</header>
+
+<main>
+  <div class="lead">
+    <span class="tag">1pt = 1円</span>
+    <h1>ポイント購入</h1>
+    <p>ポイントを先に買っておくと、各サービスをすぐに申し込めます。</p>
+  </div>
+
+  <section class="slider" aria-roledescription="carousel" aria-label="サービスの紹介">
+    <div class="track" id="track">
+      <div class="slide" aria-label="1 / 3">
+        <small>POINT</small>
+        <h2>振込もカードもいらない。<br>代金は売上から差し引きます。</h2>
+        <p>購入したポイントは、商品ページ改善・在庫買取の見積もり・動画制作に使えます。</p>
+      </div>
+      <div class="slide s2" aria-label="2 / 3">
+        <small style="color:var(--brand-deep)">SERVICES</small>
+        <h2>ポイントで使えるサービス</h2>
+        <div class="steps three">
+          <div><b>500pt</b>商品ページ改善<br>（1商品）</div>
+          <div><b>300pt</b>在庫買取の見積もり<br>（1回）</div>
+          <div><b>5,000pt</b>動画制作＋TikTok Shop販売<br>（1商品）</div>
+        </div>
+      </div>
+      <div class="slide" aria-label="3 / 3">
+        <small>BENEFIT</small>
+        <h2>ランク・プランでお得に</h2>
+        <div class="perks">
+          <div><b>30%オフ</b>ゴールドランク</div>
+          <div><b>50%オフ</b>プレミアムプラン</div>
+          <div><b>10,000pt</b>新規ユーザーにプレゼント</div>
+        </div>
+      </div>
+    </div>
+    <button class="nav prev" type="button" aria-label="前へ" data-dir="-1">‹</button>
+    <button class="nav next" type="button" aria-label="次へ" data-dir="1">›</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <form class="card" id="form" novalidate>
+    <h2>購入フォーム</h2>
+    <p>申し込むとすぐにポイントが使えるようになり、登録メールアドレスに購入のお知らせが届きます。</p>
+
+    <div class="field">
+      <label for="email">登録メールアドレス<span class="req">必須</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required placeholder="ハンロプラスに登録しているアドレス">
+      <p class="hint">ハンロプラスに登録しているメールアドレスを入れてください。</p>
+    </div>
+
+    <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+      <legend class="label" style="font-weight:700;margin-bottom:6px;padding:0">購入するポイント<span class="req">必須</span></legend>
+      <div class="plans">
+        <label><input type="radio" name="plan" value="5000"><span class="plan"><b>5,000<small>pt</small></b><span>5,000円</span></span></label>
+        <label><input type="radio" name="plan" value="10000" checked><span class="plan"><b>10,000<small>pt</small></b><span>10,000円</span></span></label>
+        <label><input type="radio" name="plan" value="30000"><span class="plan"><b>30,000<small>pt</small></b><span>30,000円</span></span></label>
+        <label><input type="radio" name="plan" value="50000"><span class="plan"><b>50,000<small>pt</small></b><span>50,000円</span></span></label>
+      </div>
+      <p class="hint">ゴールドランク・プレミアムプランの割引は、購入のお知らせメールで反映した金額をお知らせします。</p>
+    </fieldset>
+
+    <div class="field">
+      <label class="agree"><input type="checkbox" id="agree" name="agree">購入代金を、ハンロプラスの売上から差し引くことに同意します。</label>
+    </div>
+
+    <!-- 機械的な送信よけ。人には見えない -->
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="summary" aria-live="polite">
+      <div>
+        <div class="sub" id="count-text"></div>
+        <div class="total" id="total">0<small>円</small></div>
+      </div>
+      <div class="sub" style="text-align:right">売上から<br>差し引きます</div>
+    </div>
+
+    <button class="submit" id="submit" type="submit" disabled>確認へ進む</button>
+    <p class="note">代金は月末にハンロプラスの売上から差し引きます。</p>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <div class="check" aria-hidden="true">✓</div>
+    <h2>ポイントを購入しました</h2>
+    <p>すぐに各サービスの申請にお使いいただけます。<br>購入のお知らせを登録メールアドレスにお送りしました。</p>
+  </section>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">この内容で購入しますか？</h3>
+  <dl id="confirm-list"></dl>
+  <div class="row-btns">
+    <button type="button" class="ghost" id="back">戻る</button>
+    <button type="button" class="submit" id="send" data-label="購入する">購入する</button>
+  </div>
+</dialog>
+
+<footer>© HANRO+</footer>
+
+<script src="assets/form.js"></script>
+<script>
+setupForm({
+  service: "ポイント購入",
+  state() {
+    const pt = Number(form.querySelector("[name=plan]:checked")?.value || 0);
+    const yen = `${pt.toLocaleString()}円`;
+    return {
+      ready: pt > 0 && $("agree").checked,
+      sub: `${pt.toLocaleString()}pt（割引前）`,
+      total: pt, unit: "円",
+      rows: [["ポイント", `${pt.toLocaleString()}pt`], ["差し引く金額", `${yen}（割引前）`]],
+      data: { points: pt, agree: $("agree").checked },
+    };
+  },
+});
+</script>
+</body>
+</html>

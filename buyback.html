@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在庫買取の見積もり依頼｜ハンロプラス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img src="assets/logo.png" alt="ハンロプラス">
+    <span>サービス申請</span>
+  </div>
+</header>
+
+<main>
+  <div class="lead">
+    <span class="tag">300pt / 1回</span>
+    <h1>在庫買取の見積もり</h1>
+    <p>売れ残った在庫の買取金額を、ハンロプラスがお見積もりします。</p>
+  </div>
+
+  <section class="slider" aria-roledescription="carousel" aria-label="サービスの紹介">
+    <div class="track" id="track">
+      <div class="slide" aria-label="1 / 3">
+        <small>SERVICE</small>
+        <h2>動かない在庫を、<br>まとめて現金に。</h2>
+        <p>ASINと数量を送るだけ。何商品でも1回の依頼でお見積もりします。</p>
+      </div>
+      <div class="slide s2" aria-label="2 / 3">
+        <small style="color:var(--brand-deep)">FLOW</small>
+        <h2>依頼から見積もりまで</h2>
+        <div class="steps">
+          <div><b>01</b>このページから依頼</div>
+          <div><b>02</b>確認メールが届く</div>
+          <div><b>03</b>チームが査定</div>
+          <div><b>04</b>見積もりをメールでお届け</div>
+        </div>
+      </div>
+      <div class="slide" aria-label="3 / 3">
+        <small>PRICE</small>
+        <div class="price-big">300<em>pt</em></div>
+        <p style="margin-top:12px">1回の依頼あたり。商品数にかかわらず同じです。<br>ポイントは査定を始めるときに引かれます。</p>
+      </div>
+    </div>
+    <button class="nav prev" type="button" aria-label="前へ" data-dir="-1">‹</button>
+    <button class="nav next" type="button" aria-label="次へ" data-dir="1">›</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <form class="card" id="form" novalidate>
+    <h2>見積もり依頼フォーム</h2>
+    <p>送信すると、登録メールアドレスに受付メールとポイント残高をお送りします。</p>
+
+    <div class="field">
+      <label for="email">登録メールアドレス<span class="req">必須</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required placeholder="ハンロプラスに登録しているアドレス">
+      <p class="hint">ハンロプラスに登録しているメールアドレスを入れてください。</p>
+    </div>
+
+    <div class="field">
+      <span class="label">ASINと数量<span class="req">必須</span></span>
+      <div class="ids" id="ids"></div>
+      <button type="button" class="add" id="add">＋ 商品を追加</button>
+      <p class="hint">10桁のASINと在庫数を1行に1つ。表計算ソフトから「ASIN・数量」の2列をまとめて貼り付けられます。</p>
+    </div>
+
+    <div class="field">
+      <label for="memo">補足（任意）</label>
+      <textarea id="memo" name="memo" rows="3" placeholder="例：FBA倉庫に保管中。外箱にへこみがあるものを含みます"></textarea>
+    </div>
+
+    <!-- 機械的な送信よけ。人には見えない -->
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="summary" aria-live="polite">
+      <div>
+        <div class="sub" id="count-text">0商品</div>
+        <div class="total" id="total">300<small>pt</small></div>
+      </div>
+      <div class="sub" style="text-align:right">残高は受付メールで<br>お知らせします</div>
+    </div>
+
+    <button class="submit" id="submit" type="submit" disabled>確認へ進む</button>
+    <p class="note">ポイントは査定開始時に引かれます。心当たりのない受付メールが届いた場合は、そのメールに返信してください。</p>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <div class="check" aria-hidden="true">✓</div>
+    <h2>依頼を受け付けました</h2>
+    <p>登録メールアドレスに受付メールをお送りしました。<br>見積もりができたら、メールでお届けします。</p>
+  </section>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h3 id="confirm-title">この内容で依頼しますか？</h3>
+  <dl id="confirm-list"></dl>
+  <div class="row-btns">
+    <button type="button" class="ghost" id="back">戻る</button>
+    <button type="button" class="submit" id="send" data-label="依頼する">依頼する</button>
+  </div>
+</dialog>
+
+<footer>© HANRO+</footer>
+
+<script src="assets/form.js"></script>
+<script>
+const PRICE = 300;
+const check = asinRows({ qty: true });
+setupForm({
+  service: "在庫買取の見積もり",
+  state() {
+    const { items, bad } = check();
+    const units = items.reduce((s, i) => s + i.qty, 0);
+    return {
+      ready: items.length > 0 && bad === 0,
+      sub: `${items.length}商品・${units.toLocaleString()}点` + (bad ? `（${bad}件 要確認）` : ""),
+      total: PRICE, unit: "pt",
+      rows: [["商品", `${items.length}商品・${units.toLocaleString()}点`], ["ポイント", `${PRICE}pt`]],
+      data: { items, memo: form.memo.value.trim(), points: PRICE },
+    };
+  },
+});
+</script>
+</body>
+</html>
