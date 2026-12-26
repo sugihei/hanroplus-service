@@ -68,11 +68,14 @@
     <fieldset class="field" style="border:0;padding:0;margin-inline:0">
       <legend class="label" style="font-weight:700;margin-bottom:6px;padding:0">購入するポイント<span class="req">必須</span></legend>
       <div class="plans">
+        <label><input type="radio" name="plan" value="500"><span class="plan"><b>500<small>pt</small></b><span>500円</span></span></label>
+        <label><input type="radio" name="plan" value="2500"><span class="plan"><b>2,500<small>pt</small></b><span>2,500円</span></span></label>
         <label><input type="radio" name="plan" value="5000"><span class="plan"><b>5,000<small>pt</small></b><span>5,000円</span></span></label>
         <label><input type="radio" name="plan" value="10000" checked><span class="plan"><b>10,000<small>pt</small></b><span>10,000円</span></span></label>
         <label><input type="radio" name="plan" value="30000"><span class="plan"><b>30,000<small>pt</small></b><span>30,000円</span></span></label>
         <label><input type="radio" name="plan" value="50000"><span class="plan"><b>50,000<small>pt</small></b><span>50,000円</span></span></label>
       </div>
+      <p class="hint">ポイントの有効期限は、購入から6か月です。</p>
       <p class="hint">ゴールドランク・プレミアムプランの割引は、購入のお知らせメールで反映した金額をお知らせします。</p>
     </fieldset>
 
@@ -124,7 +127,7 @@ setupForm({
       ready: pt > 0 && $("agree").checked,
       sub: `${pt.toLocaleString()}pt（割引前）`,
       total: pt, unit: "円",
-      rows: [["ポイント", `${pt.toLocaleString()}pt`], ["差し引く金額", `${yen}（割引前）`]],
+      rows: [["ポイント", `${pt.toLocaleString()}pt`], ["有効期限", "購入から6か月"], ["差し引く金額", `${yen}（割引前）`]],
       data: { points: pt, agree: $("agree").checked },
     };
   },

@@ -127,19 +127,21 @@ function setupForm({ service, state }) {
   $("send").onclick = async () => {
     const btn = $("send");
     btn.disabled = true; btn.textContent = "送信中…";
+    let retry = "\n時間をおいてもう一度お試しください。";
     try {
       // text/plain にすると Apps Script へ送るときに事前確認の通信が要らない
       if (ENDPOINT) {
         const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload()) });
         const out = await res.json();
+        if (out.message) retry = ""; // 上限や残高不足は、待っても通らない
         if (!out.ok) throw new Error(out.message || "送信に失敗しました");
       }
       dialog.close();
       form.hidden = true;
       $("done").hidden = false;
-      scrollTo({ top: 0 });
+      $("done").scrollIntoView({ block: "center" });
     } catch (err) {
-      alert(`${err.message}\n時間をおいてもう一度お試しください。`);
+      alert(err.message + retry);
       btn.disabled = false; btn.textContent = btn.dataset.label || "申請する";
     }
   };
