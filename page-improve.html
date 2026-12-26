@@ -89,10 +89,10 @@
 
 
     <div class="field">
-      <span class="label">ASIN<span class="req">必須</span></span>
-      <div class="ids" id="ids"></div>
-      <button type="button" class="add" id="add">＋ 商品を追加</button>
-      <p class="hint">10桁のASIN（例：B0ABCD1234）を1行に1つ。1商品ごとに500pt、1社5商品までです。</p>
+      <label for="asins">ASIN（まとめて入力できます）<span class="req">必須</span></label>
+      <textarea class="asins" id="asins" rows="5" required spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="asins-result asins-hint" placeholder="例：&#10;B0ABCD1234&#10;B0EFGH5678&#10;B0JKLM9012"></textarea>
+      <div class="asins-result" id="asins-result" aria-live="polite"></div>
+      <p class="hint" id="asins-hint">10桁のASINを、改行・空白・カンマのどれかで区切ってください。1商品ごとに500pt、1社5商品までです。</p>
       <p class="hint">ポイントが足りないときは、先に<a href="points-buy.html">ポイントを購入</a>してください。</p>
     </div>
 
@@ -140,14 +140,33 @@
 <script>
 const PRICE = 500;
 const MAX_ITEMS = 5; // 1回の申請の上限。1社の合計・先着50商品・期限は Code.gs で止める
-const check = asinRows();
+// 改行・空白・カンマ・読点で区切る。全角の英数字は半角にそろえる
+function check() {
+  const all = $("asins").value.normalize("NFKC").toUpperCase().split(/[\s,、]+/).filter(Boolean);
+  const uniq = [...new Set(all)];
+  const items = uniq.filter(v => ASIN.test(v));
+  const errors = uniq.flatMap(v => {
+    if (!ASIN.test(v)) return [v.length === 10 ? `${v}：英数字以外の文字が入っています` : `${v}：${v.length}桁です。10桁で入れてください`];
+    const n = all.filter(x => x === v).length;
+    return n > 1 ? [`${v}：${n}回入っています。1つにしてください`] : [];
+  });
+  if (items.length > MAX_ITEMS) errors.push(`1社${MAX_ITEMS}商品までです。${items.length - MAX_ITEMS}商品減らしてください`);
+  const lines = all.length ? [`${items.length}商品を読み取りました`, ...errors] : [];
+  $("asins-result").replaceChildren(...lines.map((text, i) => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    if (i) p.className = "bad";
+    return p;
+  }));
+  return { items, bad: errors.length };
+}
 setupForm({
   service: "商品ページ改善",
   state() {
     const { items, bad } = check();
     return {
-      ready: items.length > 0 && items.length <= MAX_ITEMS && bad === 0,
-      sub: `${items.length}商品` + (bad ? `（${bad}件 要確認）` : items.length > MAX_ITEMS ? `（${MAX_ITEMS}商品まで）` : ""),
+      ready: items.length > 0 && bad === 0,
+      sub: `${items.length}商品` + (bad ? `（${bad}件 要確認）` : ""),
       total: items.length * PRICE, unit: "pt",
       rows: [["ASIN", items.join("、")], ["ポイント", `${(items.length * PRICE).toLocaleString()}pt`]],
       data: { asins: items, memo: form.memo.value.trim(), points: items.length * PRICE },

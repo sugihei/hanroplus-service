@@ -92,6 +92,10 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--bran
 .icon-btn:hover { background: var(--bg); color: var(--danger); }
 .add { margin-top: 4px; border: 1.5px dashed #b9dff2; background: var(--brand-pale); color: var(--brand-deep); font: 700 14px/1 inherit; padding: 12px; border-radius: 10px; cursor: pointer; width: 100%; }
 .add:hover { border-color: var(--brand); }
+/* ASINをまとめて入れる欄（商品ページ改善） */
+.asins { display: block; font-family: ui-monospace, Menlo, monospace; letter-spacing: .02em; text-transform: uppercase; }
+.asins-result p { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--brand-deep); overflow-wrap: anywhere; }
+.asins-result p.bad { color: var(--danger); font-weight: 400; }
 .hp { position: absolute; left: -9999px; }
 
 .summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--bg); border-radius: 12px; padding: 18px 20px; margin: 8px 0 20px; }
