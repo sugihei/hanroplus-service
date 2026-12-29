@@ -28,11 +28,11 @@
     <div class="track" id="track">
       <div class="slide" aria-label="1 / 3">
         <small>SERVICE</small>
-        <h2>もっと見られて、<br>もっと売れるページへ。</h2>
+        <h2>改善とレビュー施策で、<br>もっと売れるページへ。</h2>
         <ol class="rise">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg><b>ページを改善</b><span>画像や商品名など5つ</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg><b>商品ページ改善</b><span>画像やレビューなど</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><b>アクセス数アップ</b><span>検索で見つかりやすく</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l2.5 11h10L20 7H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="16" cy="19.5" r="1.5"/></svg><b>転換率アップ</b><span>良さが伝わりやすく</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l2.5 11h10L20 7H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="16" cy="19.5" r="1.5"/></svg><b>転換率アップ</b><span>レビューで安心</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg><b>売上アップへ</b><span>売れる数が増える</span></li>
         </ol>
       </div>
@@ -42,7 +42,7 @@
         <div class="steps">
           <div><b>01</b>このページから申請</div>
           <div><b>02</b>確認メールが届く</div>
-          <div><b>03</b>チームが改善し、商品ページに反映</div>
+          <div><b>03</b>チームがページを改善し、レビュー施策も実施</div>
           <div><b>04</b>完了をメールでお知らせ</div>
         </div>
       </div>
@@ -168,7 +168,7 @@ setupForm({
       ready: items.length > 0 && bad === 0,
       sub: `${items.length}商品` + (bad ? `（${bad}件 要確認）` : ""),
       total: items.length * PRICE, unit: "pt",
-      rows: [["ASIN", items.join("、")], ["ポイント", `${(items.length * PRICE).toLocaleString()}pt`]],
+      rows: [["内容", "商品ページの改善、レビュー施策"], ["ASIN", items.join("、")], ["ポイント", `${(items.length * PRICE).toLocaleString()}pt`]],
       data: { asins: items, memo: form.memo.value.trim(), points: items.length * PRICE },
     };
   },
